@@ -234,7 +234,7 @@ lemma norm_setIntegral_Ioi_one_rpow_le {h : ℝ → ℂ} {c : ℝ} (hc : 0 < c)
   have hA : 0 < A := by positivity
   refine ⟨A, B, hA, hB1, fun a => ?_⟩
   have hmeas_h : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ))) :=
-    (hint.aestronglyMeasurable).mono_set (fun t (ht : 1 < t) => zero_lt_one.trans ht)
+    (hint.aestronglyMeasurable).mono_set (Ioi_subset_Ioi zero_le_one)
   have hmeas_pow : AEStronglyMeasurable (fun t : ℝ => (t : ℂ) ^ (a - 1))
       (volume.restrict (Ioi (1 : ℝ))) := by
     refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioi
@@ -261,7 +261,7 @@ lemma norm_setIntegral_Ioi_one_rpow_le {h : ℝ → ℂ} {c : ℝ} (hc : 0 < c)
         Real.rpow_le_rpow (zero_lt_one.trans ht1).le htM (abs_nonneg _)
   have hInt1 : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (a - 1) * h t) (Ioc 1 M) := by
     refine (hIoc_int.const_mul (M ^ |a.re|)).mono'
-      (hmeas.mono_set (fun t ht => ht.1)) ?_
+      (hmeas.mono_set Ioc_subset_Ioi_self) ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
     exact hIoc_bound t ht
   -- On Ioi M: ‖t^(a-1) * h t‖ ≤ K * t^|a.re| * exp(-c * t)
@@ -294,8 +294,8 @@ lemma norm_setIntegral_Ioi_one_rpow_le {h : ℝ → ℂ} {c : ℝ} (hc : 0 < c)
           mul_le_mul h1 h2 (norm_nonneg _) (Real.rpow_nonneg (zero_lt_one.trans ht1).le _)
       _ = K * (t ^ |a.re| * Real.exp (-c * t)) := by ring
   have hInt2 : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (a - 1) * h t) (Ioi M) := by
-    refine (hExpInt.mono_set (fun t (ht : M < t) => lt_of_lt_of_le zero_lt_one hM1 |>.trans ht)).mono'
-      (hmeas.mono_set (fun t (ht : M < t) => lt_of_le_of_lt hM1 ht)) ?_
+    refine (hExpInt.mono_set (Ioi_subset_Ioi (zero_lt_one.le.trans hM1))).mono'
+      (hmeas.mono_set (Ioi_subset_Ioi hM1)) ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     exact hIoi_bound t ht
   have hUnion : Ioi (1 : ℝ) = Ioc 1 M ∪ Ioi M := (Set.Ioc_union_Ioi_eq_Ioi hM1).symm
@@ -320,7 +320,7 @@ lemma norm_setIntegral_Ioi_one_rpow_le {h : ℝ → ℂ} {c : ℝ} (hc : 0 < c)
           MeasureTheory.norm_integral_le_integral_norm _
       _ ≤ ∫ t in Ioi M, K * (t ^ |a.re| * Real.exp (-c * t)) :=
           setIntegral_mono_on hInt2.norm
-            (hExpInt.mono_set (fun t (ht : M < t) => (lt_of_lt_of_le zero_lt_one hM1).trans ht))
+            (hExpInt.mono_set (Ioi_subset_Ioi (zero_lt_one.le.trans hM1)))
             measurableSet_Ioi hIoi_bound
       _ ≤ ∫ t in Ioi (0 : ℝ), K * (t ^ |a.re| * Real.exp (-c * t)) :=
           setIntegral_mono_set hExpInt
@@ -430,7 +430,7 @@ lemma smallGrowth_weakFEPair_Λ₀ (P : WeakFEPair ℂ) {c₁ c₂ : ℝ} (hc₁
     have hIoi1 : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (s - 1) • P.f_modif t) (Ioi 1) :=
       hconv.mono_set (Ioi_subset_Ioi zero_le_one)
     have hIoo1 : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (s - 1) • P.f_modif t) (Ioo 0 1) :=
-      hconv.mono_set (fun _ ht => ht.1)
+      hconv.mono_set Ioo_subset_Ioi_self
     rw [mellin, setIntegral_congr_set hae,
         setIntegral_union hdisj measurableSet_Ioi hIoo1 hIoi1, add_comm]
     congr 1

@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 985: a prime primitive root q < p for every odd prime"
+  description: >-
+    A Lean 4 proof of Erdős Problem 985 in the form stated as erdos_985 in google-deepmind/formal-conjectures: for every prime p other than 2 there is a prime q < p that is a primitive root modulo p, that is, orderOf (q : ZMod p) = p - 1. The argument follows McGown-Treviño-Trudgian (2016), who proved the result assuming the Generalized Riemann Hypothesis for Dirichlet L-functions, using Bach's explicit bounds, a sieve reduction and a finite computation for the odd primes up to 2791. The Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet L-functions are taken from OpenAI's Lean formalization in openai/math (family 389, not peer reviewed; commits 0a7d702 and a2bbc6f), via markprizmic1-source/artin-lean (Palomar PALOMAR-2026-12-15-000073) for the Lean v4.36.0 module port, with four HeckeWeil helper modules vendored from openai/math @ a2bbc6f. With that input the Lean theorem is unconditional. mucoucah assembled the Lean proof with AI assistance.
+  authors:
+    - "Thiago Campos"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thiago Campos"
+  identifiers:
+    - name: "Thiago Campos"
+      orcid: "https://orcid.org/0009-0002-7393-953X"
+      role: "author and responsible maintainer"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11A41"]
+
+sources:
+  - title: "Resolving Grosswald's conjecture on GRH"
+    authors: ["Kevin McGown", "Enrique Treviño", "Tim Trudgian"]
+    id: "Funct. Approx. Comment. Math. 55 (2016), 215-225; arXiv:1508.05182"
+    type: "article"
+    relationship: "formalizes"
+    note: >-
+      Under the Generalized Riemann Hypothesis for Dirichlet L-functions, proves that the least prime primitive root modulo p is below sqrt(p) - 2 for every prime p > 2791, and checks the remaining odd primes by computation. The Lean proof follows this argument.
+    author_endorsement: "not-contacted"
+  - title: "Comments on search procedures for primitive roots"
+    authors: ["Eric Bach"]
+    id: "Math. Comp. 66 (1997), 1719-1727"
+    type: "article"
+    relationship: "background"
+    note: "Source of the explicit Riesz-Cesàro bounds (Lemma 2.1) used in the argument."
+    author_endorsement: "not-contacted"
+  - title: "OpenAI math, Lean proofs of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet L-functions"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: >-
+      Supplies the Lean proofs of the Riemann Hypothesis, the Generalized Riemann Hypothesis for Dirichlet L-functions (OpenAI release family 389, not peer reviewed; commits 0a7d702ba75db81ba09de7600adeefcd637588c1 and a2bbc6fd79ca59f967fa6599169d1e688ca75185), and four HeckeWeil.E1 helper modules vendored under HeckeWeil/E1/.
+    author_endorsement: "not-contacted"
+  - title: "markprizmic1-source/artin-lean (Lean v4.36.0 module port of OpenAI ERH/GRH)"
+    authors:
+      - "Mark Vladimir Prizmic"
+    id: "https://github.com/markprizmic1-source/artin-lean/tree/2d3fe54851211576235cba6c82e85b45a2ba8dda"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: >-
+      Palomar entry PALOMAR-2026-12-15-000073. Used as a pinned git dependency for its Lean v4.36.0 module-system port of OpenAI's RH and Dirichlet GRH (originally from openai/math @ 0a7d702ba75db81ba09de7600adeefcd637588c1).
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures, 985.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/ErdosProblems/985.lean"
+    type: "formalization"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    note: "Source of the formal statement erdos_985, copied verbatim into Erdos985Challenge.lean."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000073&version=1"
+    relationship: "builds-on"
+    note: "markprizmic1-source/artin-lean @ 2d3fe54851211576235cba6c82e85b45a2ba8dda, pinned as a git dependency for its Lean v4.36.0 module port of OpenAI's RH and Dirichlet GRH."
+
+status:
+  scope: >-
+    The full statement of Erdős Problem 985 as formalized in formal-conjectures (erdos_985): for every odd prime p there is a prime q < p that is a primitive root modulo p. The stronger quantitative variant erdos_985.variants.sqrt_bound is not claimed in this snapshot.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos985.erdos_985"
+      file: "Erdos985Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Grok Bot (Math Research agent)"]
+      framework: "agent workflow with local Lean builds"
+      tool_setup: "Lean builds and axiom audits on a local Windows PC (WSL)."
+      prompting_notes: "Directed by Thiago Campos."
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+  spend_usd: "subscription-based"
+  notes: "mucoucah assembled the Lean proof with AI assistance; AI tools are not authors."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "Snapshot date: 2027-01-01 (CT). Build and module-mode axiom audit on Lean v4.36.0; no independent human review."
+
+alignment:
+  namespace: "Erdos985"
+  statements:
+    - source: "Erdős Problem 985 (formal-conjectures erdos_985)"
+      lean: "Erdos985.erdos_985"
+      module: "Erdos985Solution"
+      status: "proved"
+
+acknowledgements: >-
+  K. McGown, E. Treviño and T. Trudgian for the mathematical proof; E. Bach for the explicit bounds;
+  OpenAI (openai/math) for the Lean proofs of RH, Dirichlet GRH, and HeckeWeil helpers;
+  Mark Vladimir Prizmic (markprizmic1-source/artin-lean, PALOMAR-2026-12-15-000073) for the Lean v4.36.0 module port;
+  and The Formal Conjectures Authors for the formal statement.

@@ -1,0 +1,25 @@
+name = "erdos985_palomar"
+version = "0.1.0"
+defaultTargets = ["Erdos985Challenge", "Erdos985Solution"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "Artin"
+git = "https://github.com/markprizmic1-source/artin-lean.git"
+rev = "2d3fe54851211576235cba6c82e85b45a2ba8dda"
+
+[[lean_lib]]
+name = "HeckeWeil"
+
+[[lean_lib]]
+name = "Erdos985"
+
+[[lean_lib]]
+name = "Erdos985Challenge"
+roots = ["Erdos985Challenge"]
+
+[[lean_lib]]
+name = "Erdos985Solution"
+roots = ["Erdos985Solution"]
